@@ -34,8 +34,9 @@ jobs:
 
             - name: Build, run example, and test
               run: |
-                chmod +x ./run_fpm_example.sh
-                ./run_fpm_example.sh
+                chmod +x ./generate_sources.sh
+                ./generate_sources.sh
+                fpm run --example
                 chmod +x ./run_fpm_test.sh
                 ./run_fpm_test.sh
 
