@@ -4,4 +4,4 @@
 
 cd "$(dirname "$0")"
 
-fpm test --flag "-Wall -Wextra -Werror -pedantic -std=f2008 -ffree-line-length-none"
+fpm test --flag "-Wall -Wextra -Werror -pedantic -std=f2008"

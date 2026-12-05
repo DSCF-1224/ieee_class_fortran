@@ -66,14 +66,14 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
                     #:set FLAG   = ''
                     #:set ERRMSG = ERR_MSG_FORE + '.false.'
                 #:else
-                    #:set FLAG   = '.not.'
+                    #:set FLAG   = '.not. '
                     #:set ERRMSG = ERR_MSG_FORE + '.true.'
                 #:endif
 
             #:else
 
                 #:if (ITEM_SET_IEEE_X == 'ieee_negative_zero') or (ITEM_SET_IEEE_X == 'ieee_positive_zero')
-                    #:set FLAG   = '.not.'
+                    #:set FLAG   = '.not. '
                     #:set ERRMSG = ERR_MSG_FORE + '.true.'
                 #:else
                     #:set FLAG   = ''
@@ -83,7 +83,10 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
             #:endif
 
         #:endmute
-        if ( ${FLAG.ljust(5)}$ is_${ITEM_IS_IEEE_X.ljust(19)}$(test_value) ) error stop '${ERRMSG}$'
+
+        if ( ${FLAG}$is_${ITEM_IS_IEEE_X}$(test_value) ) then
+            error stop '${ERRMSG}$'
+        end if
         #:endfor
 
     end subroutine ${SUBROUTINE_NAME}$
