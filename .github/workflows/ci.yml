@@ -1,4 +1,4 @@
-name: lib-test-ford
+name: CI
 
 on: [push, pull_request]
 
@@ -8,7 +8,21 @@ defaults:
 
 jobs:
     build-test-ford:
-        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - runner: ubuntu-latest
+                      variant: default
+                      fypp_args: ""
+                    - runner: ubuntu-latest
+                      variant: with_real128
+                      fypp_args: "-DWITH_REAL128"
+                    - runner: ubuntu-24.04-arm
+                      variant: default
+                      fypp_args: ""
+
+        runs-on: ${{ matrix.runner }}
         timeout-minutes: 5
         permissions:
           contents: write
@@ -32,22 +46,26 @@ jobs:
                 fypp --version
 
 
-            - name: Build, run example, and test
+            - name: Build, run example, and test (${{ matrix.variant }})
               run: |
-                chmod +x ./run_fpm_example.sh
-                ./run_fpm_example.sh
+                chmod +x ./generate_sources.sh
+                ./generate_sources.sh ${{ matrix.fypp_args }}
+                fpm run --example
                 chmod +x ./run_fpm_test.sh
                 ./run_fpm_test.sh
 
             - name: Install dependencies Ubuntu for documentation
+              if: matrix.variant == 'with_real128'
               run: |
                 sudo pip install ford
                 ford --version
 
             - name: Build developer documentation
+              if: matrix.variant == 'with_real128'
               run: ford ford.md
 
             - name: Upload Documentation
+              if: matrix.variant == 'with_real128'
               uses: actions/upload-artifact@v7
               with:
 
@@ -68,7 +86,7 @@ jobs:
                 if-no-files-found: error
 
             - name: Broken Link Check
-              if: ${{ github.ref == 'refs/heads/main'}}
+              if: ${{ matrix.variant == 'with_real128' && github.ref == 'refs/heads/main'}}
               uses: technote-space/broken-link-checker-action@v2
               with:
                 TARGET: file://${{ github.workspace }}/doc/index.html
@@ -77,7 +95,7 @@ jobs:
           
             - name: Deploy API Documentation
               uses: JamesIves/github-pages-deploy-action@v4.9.0
-              if: ${{ github.event_name == 'push'  &&  github.ref == 'refs/heads/main' }}
+              if: ${{ matrix.variant == 'with_real128' && github.event_name == 'push'  &&  github.ref == 'refs/heads/main' }}
               with:
                 branch: github-pages
                 folder: doc

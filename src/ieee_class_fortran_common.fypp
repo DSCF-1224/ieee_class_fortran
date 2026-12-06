@@ -1,7 +1,11 @@
 #:mute
 
 #! real kinds
-#:set REAL_KINDS = ['real32', 'real64', 'real128']
+#:if defined('WITH_REAL128')
+    #:set REAL_KINDS = ['real32', 'real64', 'real128']
+#:else
+    #:set REAL_KINDS = ['real32', 'real64']
+#:endif
 
 #! ieee class
 #:set NEGATIVE_IEEE_CLASSES = [ 'ieee_negative_inf'  , 'ieee_negative_zero' ]

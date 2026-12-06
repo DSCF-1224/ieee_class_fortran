@@ -1,0 +1,14 @@
+# fpm build directory
+build/
+
+# Fortran module files
+*.mod
+*.smod
+
+# FORD output
+doc/
+
+# fypp-generated sources (regenerate with ./generate_sources.sh)
+src/*.f90
+test/*.f90
+example/*.f90

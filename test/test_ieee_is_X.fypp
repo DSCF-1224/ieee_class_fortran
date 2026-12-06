@@ -88,7 +88,10 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
                 #:endif
 
             #:endmute
-            if ( ${FLAG}$${ITEM_IEEE_IS_X}$(test_${KIND}$) ) error stop '${ERR_MSG_FORE}$ ${ERR_MSG_REAR}$'
+
+            if ( ${FLAG}$${ITEM_IEEE_IS_X}$(test_${KIND}$) ) then
+                error stop '${ERR_MSG_FORE}$ ${ERR_MSG_REAR}$'
+            end if
             #:del ERR_MSG_FORE
             #:del ERR_MSG_REAR
             #:del FLAG

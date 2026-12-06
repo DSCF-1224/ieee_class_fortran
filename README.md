@@ -2,6 +2,26 @@
 
 Additional functions for `ieee_class_type`
 
+## Installation
+
+The source is generated from `.fypp` files with [Fypp][fypp], in two variants, each published
+on its own branch: [`default`][branch-default] (`real32` and `real64`) and
+[`with_real128`][branch-with-real128] (adds `real128`). These branches contain the generated
+`.f90` instead of the `.fypp` sources, so you do not need Fypp to use them.
+
+Add `ieee_class_fortran` as a dependency in your `fpm.toml`, pointing at either branch:
+
+```toml
+[dependencies]
+ieee_class_fortran = { git = "https://github.com/DSCF-1224/ieee_class_fortran", branch = "default" }
+```
+
+Pin to a specific release instead of a branch by using its tag (e.g. `tag = "v0.1.0+default"`).
+
+[fypp]: https://github.com/aradi/fypp
+[branch-default]: https://github.com/DSCF-1224/ieee_class_fortran/tree/default
+[branch-with-real128]: https://github.com/DSCF-1224/ieee_class_fortran/tree/with_real128
+
 ## Available Procedures
 
 [All procedures…](https://dscf-1224.github.io/ieee_class_fortran/lists/procedures.html)

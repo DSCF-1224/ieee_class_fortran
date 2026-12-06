@@ -24,6 +24,14 @@
 
 #:endmute
 module ieee_class_fortran
+    !! @note
+    #:if defined('WITH_REAL128')
+    !! - This module supports `real128`
+    #:else
+    !! - This module does NOT support `real128`
+    #:endif
+    !! - Whether `real128` is available depends on the compiler and the platform
+    !! @endnote
 
 
     #:for KIND in REAL_KINDS
