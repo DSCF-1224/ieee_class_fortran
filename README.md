@@ -28,13 +28,13 @@ Pin to a specific release instead of a branch by using its tag (e.g. `tag = "v0.
 
 |`function`|description|
 |:---------|:----------|
-|[`is_ieee_either_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_either_zero.html)|Checks whether `x` is `ieee_negative_zero` or `ieee_positive_zero`|
-|[`is_ieee_negative_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_negative_inf.html)|Checks whether `x` is `ieee_negative_inf`|
-|[`is_ieee_negative_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_negative_zero.html)|Checks whether `x` is `ieee_negative_zero`|
-|[`is_ieee_positive_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_positive_inf.html)|Checks whether `x` is `ieee_positive_inf`|
-|[`is_ieee_positive_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_positive_zero.html)|Checks whether `x` is `ieee_positive_zero`|
-|[`is_ieee_quiet_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_quiet_nan.html)|Checks whether `x` is `ieee_quiet_nan`|
-|[`is_ieee_signaling_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_signaling_nan.html)|Checks whether `x` is `ieee_signaling_nan`|
+|[`is_ieee_either_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_either_zero.html)|Checks whether `x` is either `ieee_negative_zero` or `ieee_positive_zero`; for a real `x`, `ieee_class(x)` is checked|
+|[`is_ieee_negative_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_negative_inf.html)|Checks whether `x` is `ieee_negative_inf`; for a real `x`, `ieee_class(x)` is checked|
+|[`is_ieee_negative_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_negative_zero.html)|Checks whether `x` is `ieee_negative_zero`; for a real `x`, `ieee_class(x)` is checked|
+|[`is_ieee_positive_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_positive_inf.html)|Checks whether `x` is `ieee_positive_inf`; for a real `x`, `ieee_class(x)` is checked|
+|[`is_ieee_positive_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_positive_zero.html)|Checks whether `x` is `ieee_positive_zero`; for a real `x`, `ieee_class(x)` is checked|
+|[`is_ieee_quiet_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_quiet_nan.html)|Checks whether `x` is `ieee_quiet_nan`; for a real `x`, `ieee_class(x)` is checked|
+|[`is_ieee_signaling_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/is_ieee_signaling_nan.html)|Checks whether `x` is `ieee_signaling_nan`; for a real `x`, `ieee_class(x)` is checked|
 
 |`subroutine`|description|
 |:-----------|:----------|
