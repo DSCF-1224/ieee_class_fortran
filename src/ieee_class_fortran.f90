@@ -1,4 +1,8 @@
 module ieee_class_fortran
+    !! @note
+    !! - This module supports `real128`
+    !! - Whether `real128` is available depends on the compiler and the platform
+    !! @endnote
 
 
     use, intrinsic :: iso_fortran_env, only: real32
