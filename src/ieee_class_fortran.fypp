@@ -15,7 +15,7 @@
 #:enddef
 
 #:def DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE)
-    #:set DESCRIPTION = '    !> Substitutes `' + IEEE_CLASS_TYPE + '` to `x` using `ieee_value`'
+    #:set DESCRIPTION = '    !> Assigns `ieee_value(x, ' + IEEE_CLASS_TYPE + ')` to `x`'
     $:DESCRIPTION
     #:del DESCRIPTION
 #:enddef
