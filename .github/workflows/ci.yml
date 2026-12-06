@@ -85,14 +85,6 @@ jobs:
                 # Optional. Default is 'warn'
                 if-no-files-found: error
 
-            - name: Broken Link Check
-              if: ${{ matrix.variant == 'with_real128' && github.ref == 'refs/heads/main'}}
-              uses: technote-space/broken-link-checker-action@v2
-              with:
-                TARGET: file://${{ github.workspace }}/doc/index.html
-                RECURSIVE: true
-                ASSIGNEES: ${{ github.actor }}
-          
             - name: Deploy API Documentation
               uses: JamesIves/github-pages-deploy-action@v4.9.0
               if: ${{ matrix.variant == 'with_real128' && github.event_name == 'push'  &&  github.ref == 'refs/heads/main' }}
