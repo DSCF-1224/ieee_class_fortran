@@ -163,7 +163,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is `ieee_negative_inf`
-    logical pure elemental function is_ieee_negative_inf_class(x) result(status)
+    logical elemental function is_ieee_negative_inf_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -173,7 +173,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_negative_inf`
-    logical pure elemental function is_ieee_negative_inf_real32(x) result(status)
+    logical elemental function is_ieee_negative_inf_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -183,7 +183,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_negative_inf`
-    logical pure elemental function is_ieee_negative_inf_real64(x) result(status)
+    logical elemental function is_ieee_negative_inf_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -193,7 +193,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_negative_inf`
-    logical pure elemental function is_ieee_negative_inf_real128(x) result(status)
+    logical elemental function is_ieee_negative_inf_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -205,7 +205,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is `ieee_negative_zero`
-    logical pure elemental function is_ieee_negative_zero_class(x) result(status)
+    logical elemental function is_ieee_negative_zero_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -215,7 +215,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_negative_zero`
-    logical pure elemental function is_ieee_negative_zero_real32(x) result(status)
+    logical elemental function is_ieee_negative_zero_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -225,7 +225,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_negative_zero`
-    logical pure elemental function is_ieee_negative_zero_real64(x) result(status)
+    logical elemental function is_ieee_negative_zero_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -235,7 +235,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_negative_zero`
-    logical pure elemental function is_ieee_negative_zero_real128(x) result(status)
+    logical elemental function is_ieee_negative_zero_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -247,7 +247,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is either `ieee_negative_zero` or `ieee_positive_zero`
-    logical pure elemental function is_ieee_either_zero_class(x) result(status)
+    logical elemental function is_ieee_either_zero_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -258,7 +258,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is either `ieee_negative_zero` or `ieee_positive_zero`
-    logical pure elemental function is_ieee_either_zero_real32(x) result(status)
+    logical elemental function is_ieee_either_zero_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -268,7 +268,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is either `ieee_negative_zero` or `ieee_positive_zero`
-    logical pure elemental function is_ieee_either_zero_real64(x) result(status)
+    logical elemental function is_ieee_either_zero_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -278,7 +278,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is either `ieee_negative_zero` or `ieee_positive_zero`
-    logical pure elemental function is_ieee_either_zero_real128(x) result(status)
+    logical elemental function is_ieee_either_zero_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -290,7 +290,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is `ieee_positive_zero`
-    logical pure elemental function is_ieee_positive_zero_class(x) result(status)
+    logical elemental function is_ieee_positive_zero_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -300,7 +300,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_positive_zero`
-    logical pure elemental function is_ieee_positive_zero_real32(x) result(status)
+    logical elemental function is_ieee_positive_zero_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -310,7 +310,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_positive_zero`
-    logical pure elemental function is_ieee_positive_zero_real64(x) result(status)
+    logical elemental function is_ieee_positive_zero_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -320,7 +320,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_positive_zero`
-    logical pure elemental function is_ieee_positive_zero_real128(x) result(status)
+    logical elemental function is_ieee_positive_zero_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -332,7 +332,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is `ieee_positive_inf`
-    logical pure elemental function is_ieee_positive_inf_class(x) result(status)
+    logical elemental function is_ieee_positive_inf_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -342,7 +342,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_positive_inf`
-    logical pure elemental function is_ieee_positive_inf_real32(x) result(status)
+    logical elemental function is_ieee_positive_inf_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -352,7 +352,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_positive_inf`
-    logical pure elemental function is_ieee_positive_inf_real64(x) result(status)
+    logical elemental function is_ieee_positive_inf_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -362,7 +362,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_positive_inf`
-    logical pure elemental function is_ieee_positive_inf_real128(x) result(status)
+    logical elemental function is_ieee_positive_inf_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -374,7 +374,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is `ieee_quiet_nan`
-    logical pure elemental function is_ieee_quiet_nan_class(x) result(status)
+    logical elemental function is_ieee_quiet_nan_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -384,7 +384,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_quiet_nan`
-    logical pure elemental function is_ieee_quiet_nan_real32(x) result(status)
+    logical elemental function is_ieee_quiet_nan_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -394,7 +394,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_quiet_nan`
-    logical pure elemental function is_ieee_quiet_nan_real64(x) result(status)
+    logical elemental function is_ieee_quiet_nan_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -404,7 +404,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_quiet_nan`
-    logical pure elemental function is_ieee_quiet_nan_real128(x) result(status)
+    logical elemental function is_ieee_quiet_nan_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -416,7 +416,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `x` is `ieee_signaling_nan`
-    logical pure elemental function is_ieee_signaling_nan_class(x) result(status)
+    logical elemental function is_ieee_signaling_nan_class(x) result(status)
 
         type(ieee_class_type), intent(in) :: x
 
@@ -426,7 +426,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_signaling_nan`
-    logical pure elemental function is_ieee_signaling_nan_real32(x) result(status)
+    logical elemental function is_ieee_signaling_nan_real32(x) result(status)
 
         real(real32), intent(in) :: x
 
@@ -436,7 +436,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_signaling_nan`
-    logical pure elemental function is_ieee_signaling_nan_real64(x) result(status)
+    logical elemental function is_ieee_signaling_nan_real64(x) result(status)
 
         real(real64), intent(in) :: x
 
@@ -446,7 +446,7 @@ module ieee_class_fortran
 
 
     !> Checks whether `ieee_class(x)` is `ieee_signaling_nan`
-    logical pure elemental function is_ieee_signaling_nan_real128(x) result(status)
+    logical elemental function is_ieee_signaling_nan_real128(x) result(status)
 
         real(real128), intent(in) :: x
 
@@ -458,7 +458,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_negative_inf)` to `x`
-    pure elemental subroutine set_ieee_negative_inf_real32(x)
+    elemental subroutine set_ieee_negative_inf_real32(x)
 
         real(real32), intent(inout) :: x
 
@@ -468,7 +468,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_negative_inf)` to `x`
-    pure elemental subroutine set_ieee_negative_inf_real64(x)
+    elemental subroutine set_ieee_negative_inf_real64(x)
 
         real(real64), intent(inout) :: x
 
@@ -478,7 +478,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_negative_inf)` to `x`
-    pure elemental subroutine set_ieee_negative_inf_real128(x)
+    elemental subroutine set_ieee_negative_inf_real128(x)
 
         real(real128), intent(inout) :: x
 
@@ -490,7 +490,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_negative_zero)` to `x`
-    pure elemental subroutine set_ieee_negative_zero_real32(x)
+    elemental subroutine set_ieee_negative_zero_real32(x)
 
         real(real32), intent(inout) :: x
 
@@ -500,7 +500,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_negative_zero)` to `x`
-    pure elemental subroutine set_ieee_negative_zero_real64(x)
+    elemental subroutine set_ieee_negative_zero_real64(x)
 
         real(real64), intent(inout) :: x
 
@@ -510,7 +510,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_negative_zero)` to `x`
-    pure elemental subroutine set_ieee_negative_zero_real128(x)
+    elemental subroutine set_ieee_negative_zero_real128(x)
 
         real(real128), intent(inout) :: x
 
@@ -522,7 +522,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_positive_zero)` to `x`
-    pure elemental subroutine set_ieee_positive_zero_real32(x)
+    elemental subroutine set_ieee_positive_zero_real32(x)
 
         real(real32), intent(inout) :: x
 
@@ -532,7 +532,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_positive_zero)` to `x`
-    pure elemental subroutine set_ieee_positive_zero_real64(x)
+    elemental subroutine set_ieee_positive_zero_real64(x)
 
         real(real64), intent(inout) :: x
 
@@ -542,7 +542,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_positive_zero)` to `x`
-    pure elemental subroutine set_ieee_positive_zero_real128(x)
+    elemental subroutine set_ieee_positive_zero_real128(x)
 
         real(real128), intent(inout) :: x
 
@@ -554,7 +554,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_positive_inf)` to `x`
-    pure elemental subroutine set_ieee_positive_inf_real32(x)
+    elemental subroutine set_ieee_positive_inf_real32(x)
 
         real(real32), intent(inout) :: x
 
@@ -564,7 +564,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_positive_inf)` to `x`
-    pure elemental subroutine set_ieee_positive_inf_real64(x)
+    elemental subroutine set_ieee_positive_inf_real64(x)
 
         real(real64), intent(inout) :: x
 
@@ -574,7 +574,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_positive_inf)` to `x`
-    pure elemental subroutine set_ieee_positive_inf_real128(x)
+    elemental subroutine set_ieee_positive_inf_real128(x)
 
         real(real128), intent(inout) :: x
 
@@ -586,7 +586,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_quiet_nan)` to `x`
-    pure elemental subroutine set_ieee_quiet_nan_real32(x)
+    elemental subroutine set_ieee_quiet_nan_real32(x)
 
         real(real32), intent(inout) :: x
 
@@ -596,7 +596,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_quiet_nan)` to `x`
-    pure elemental subroutine set_ieee_quiet_nan_real64(x)
+    elemental subroutine set_ieee_quiet_nan_real64(x)
 
         real(real64), intent(inout) :: x
 
@@ -606,7 +606,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_quiet_nan)` to `x`
-    pure elemental subroutine set_ieee_quiet_nan_real128(x)
+    elemental subroutine set_ieee_quiet_nan_real128(x)
 
         real(real128), intent(inout) :: x
 
@@ -618,7 +618,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_signaling_nan)` to `x`
-    pure elemental subroutine set_ieee_signaling_nan_real32(x)
+    elemental subroutine set_ieee_signaling_nan_real32(x)
 
         real(real32), intent(inout) :: x
 
@@ -628,7 +628,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_signaling_nan)` to `x`
-    pure elemental subroutine set_ieee_signaling_nan_real64(x)
+    elemental subroutine set_ieee_signaling_nan_real64(x)
 
         real(real64), intent(inout) :: x
 
@@ -638,7 +638,7 @@ module ieee_class_fortran
 
 
     !> Assigns `ieee_value(x, ieee_signaling_nan)` to `x`
-    pure elemental subroutine set_ieee_signaling_nan_real128(x)
+    elemental subroutine set_ieee_signaling_nan_real128(x)
 
         real(real128), intent(inout) :: x
 
