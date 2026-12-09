@@ -16,7 +16,7 @@ Add `ieee_class_fortran` as a dependency in your `fpm.toml`, pointing at either 
 ieee_class_fortran = { git = "https://github.com/DSCF-1224/ieee_class_fortran", branch = "default" }
 ```
 
-Pin to a specific release instead of a branch by using its tag (e.g. `tag = "v0.1.0+default"`).
+Pin to a specific release instead of a branch by using its tag (e.g. `tag = "v0.2.0+default"`).
 
 [fypp]: https://github.com/aradi/fypp
 [branch-default]: https://github.com/DSCF-1224/ieee_class_fortran/tree/default
