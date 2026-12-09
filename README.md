@@ -38,11 +38,11 @@ Pin to a specific release instead of a branch by using its tag (e.g. `tag = "v0.
 
 |`subroutine`|description|
 |:-----------|:----------|
-|[`set_ieee_negative_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_negative_inf.html)|Assigns `ieee_value(x, ieee_negative_inf)` to `x`|
-|[`set_ieee_negative_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_negative_zero.html)|Assigns `ieee_value(x, ieee_negative_zero)` to `x`|
-|[`set_ieee_positive_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_positive_inf.html)|Assigns `ieee_value(x, ieee_positive_inf)` to `x`|
-|[`set_ieee_positive_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_positive_zero.html)|Assigns `ieee_value(x, ieee_positive_zero)` to `x`|
-|[`set_ieee_quiet_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_quiet_nan.html)|Assigns `ieee_value(x, ieee_quiet_nan)` to `x`|
-|[`set_ieee_signaling_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_signaling_nan.html)|Assigns `ieee_value(x, ieee_signaling_nan)` to `x`|
+|[`set_ieee_negative_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_negative_inf.html)|Assigns `ieee_value(x, ieee_negative_inf)` to `x`; for a complex `x`, does so for each of `x%re` and `x%im`|
+|[`set_ieee_negative_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_negative_zero.html)|Assigns `ieee_value(x, ieee_negative_zero)` to `x`; for a complex `x`, does so for each of `x%re` and `x%im`|
+|[`set_ieee_positive_inf(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_positive_inf.html)|Assigns `ieee_value(x, ieee_positive_inf)` to `x`; for a complex `x`, does so for each of `x%re` and `x%im`|
+|[`set_ieee_positive_zero(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_positive_zero.html)|Assigns `ieee_value(x, ieee_positive_zero)` to `x`; for a complex `x`, does so for each of `x%re` and `x%im`|
+|[`set_ieee_quiet_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_quiet_nan.html)|Assigns `ieee_value(x, ieee_quiet_nan)` to `x`; for a complex `x`, does so for each of `x%re` and `x%im`|
+|[`set_ieee_signaling_nan(x)`](https://dscf-1224.github.io/ieee_class_fortran/interface/set_ieee_signaling_nan.html)|Assigns `ieee_value(x, ieee_signaling_nan)` to `x`; for a complex `x`, does so for each of `x%re` and `x%im`|
 
 <!-- EOF -->
