@@ -40,25 +40,41 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
         #:for KIND in REAL_KINDS
         call ${PROCEDURE_NAME}$_${KIND}$
         #:endfor
+        #:for KIND in REAL_KINDS
+        call ${PROCEDURE_NAME}$_complex_${KIND}$
+        #:endfor
 
         print *, 'OK: ${TEST_TARGET_NAME}$'
 
     end procedure ${PROCEDURE_NAME}$
 
+    #:for DATA_TYPE in ['real', 'complex']
     #:for KIND in REAL_KINDS
 
-    #:set SUBROUTINE_NAME = PROCEDURE_NAME + '_' + KIND
+    #:if DATA_TYPE == 'real'
+        #:set SUBROUTINE_NAME = PROCEDURE_NAME + '_' + KIND
+        #:set PARTS           = ['']
+    #:else
+        #:set SUBROUTINE_NAME = PROCEDURE_NAME + '_complex_' + KIND
+        #:set PARTS           = ['%re', '%im']
+    #:endif
     subroutine ${SUBROUTINE_NAME}$
 
-        real(${KIND}$) :: test_value
+        ${DATA_TYPE}$(${KIND}$) :: test_value
 
 
         call ${TEST_TARGET_NAME}$(test_value)
 
+        #:for PART in PARTS
         #:for ITEM_IS_IEEE_X in IS_IEEE_CLASS_TYPE
         #:mute
 
-            #:set ERR_MSG_FORE = ' NG: is_' + ITEM_IS_IEEE_X + '(' + KIND + ' called ' + TEST_TARGET_NAME + ') must be '
+            #:if DATA_TYPE == 'real'
+                #:set TESTED = KIND
+            #:else
+                #:set TESTED = 'complex(' + KIND + ')' + PART
+            #:endif
+            #:set ERR_MSG_FORE = ' NG: is_' + ITEM_IS_IEEE_X + '(' + TESTED + ' called ' + TEST_TARGET_NAME + ') must be '
 
             #:if ITEM_IS_IEEE_X != 'ieee_either_zero'
 
@@ -84,12 +100,14 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
 
         #:endmute
 
-        if ( ${FLAG}$is_${ITEM_IS_IEEE_X}$(test_value) ) then
+        if ( ${FLAG}$is_${ITEM_IS_IEEE_X}$(test_value${PART}$) ) then
             error stop '${ERRMSG}$'
         end if
+        #:endfor
         #:endfor
 
     end subroutine ${SUBROUTINE_NAME}$
 
+    #:endfor
     #:endfor
 end submodule ${SUBMODULE_NAME}$
