@@ -97,7 +97,7 @@ module ieee_class_fortran
 
 
     $:DESCRIPTION_IS_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE, KIND)
-    logical pure elemental function ${INTERFACE_NAME}$_${KIND}$(x) result(status)
+    logical elemental function ${INTERFACE_NAME}$_${KIND}$(x) result(status)
     #:if KIND != 'class'
 
         real(${KIND}$), intent(in) :: x
@@ -126,7 +126,7 @@ module ieee_class_fortran
     #:for KIND in REAL_KINDS
 
     $:DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE)
-    pure elemental subroutine set_${IEEE_CLASS_TYPE}$_${KIND}$(x)
+    elemental subroutine set_${IEEE_CLASS_TYPE}$_${KIND}$(x)
 
         real(${KIND}$), intent(inout) :: x
 
