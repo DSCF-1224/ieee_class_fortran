@@ -111,51 +111,75 @@ module ieee_class_fortran
     end interface
 
 
-    !> Assigns `ieee_value(x, ieee_negative_inf)` to `x`
+    !> Assigns `ieee_value(x, ieee_negative_inf)` to `x`;
+    !> for a complex `x`, does so for each of `x%re` and `x%im`
     interface set_ieee_negative_inf
         module procedure :: set_ieee_negative_inf_real32
         module procedure :: set_ieee_negative_inf_real64
         module procedure :: set_ieee_negative_inf_real128
+        module procedure :: set_ieee_negative_inf_complex_real32
+        module procedure :: set_ieee_negative_inf_complex_real64
+        module procedure :: set_ieee_negative_inf_complex_real128
     end interface
 
 
-    !> Assigns `ieee_value(x, ieee_negative_zero)` to `x`
+    !> Assigns `ieee_value(x, ieee_negative_zero)` to `x`;
+    !> for a complex `x`, does so for each of `x%re` and `x%im`
     interface set_ieee_negative_zero
         module procedure :: set_ieee_negative_zero_real32
         module procedure :: set_ieee_negative_zero_real64
         module procedure :: set_ieee_negative_zero_real128
+        module procedure :: set_ieee_negative_zero_complex_real32
+        module procedure :: set_ieee_negative_zero_complex_real64
+        module procedure :: set_ieee_negative_zero_complex_real128
     end interface
 
 
-    !> Assigns `ieee_value(x, ieee_positive_zero)` to `x`
+    !> Assigns `ieee_value(x, ieee_positive_zero)` to `x`;
+    !> for a complex `x`, does so for each of `x%re` and `x%im`
     interface set_ieee_positive_zero
         module procedure :: set_ieee_positive_zero_real32
         module procedure :: set_ieee_positive_zero_real64
         module procedure :: set_ieee_positive_zero_real128
+        module procedure :: set_ieee_positive_zero_complex_real32
+        module procedure :: set_ieee_positive_zero_complex_real64
+        module procedure :: set_ieee_positive_zero_complex_real128
     end interface
 
 
-    !> Assigns `ieee_value(x, ieee_positive_inf)` to `x`
+    !> Assigns `ieee_value(x, ieee_positive_inf)` to `x`;
+    !> for a complex `x`, does so for each of `x%re` and `x%im`
     interface set_ieee_positive_inf
         module procedure :: set_ieee_positive_inf_real32
         module procedure :: set_ieee_positive_inf_real64
         module procedure :: set_ieee_positive_inf_real128
+        module procedure :: set_ieee_positive_inf_complex_real32
+        module procedure :: set_ieee_positive_inf_complex_real64
+        module procedure :: set_ieee_positive_inf_complex_real128
     end interface
 
 
-    !> Assigns `ieee_value(x, ieee_quiet_nan)` to `x`
+    !> Assigns `ieee_value(x, ieee_quiet_nan)` to `x`;
+    !> for a complex `x`, does so for each of `x%re` and `x%im`
     interface set_ieee_quiet_nan
         module procedure :: set_ieee_quiet_nan_real32
         module procedure :: set_ieee_quiet_nan_real64
         module procedure :: set_ieee_quiet_nan_real128
+        module procedure :: set_ieee_quiet_nan_complex_real32
+        module procedure :: set_ieee_quiet_nan_complex_real64
+        module procedure :: set_ieee_quiet_nan_complex_real128
     end interface
 
 
-    !> Assigns `ieee_value(x, ieee_signaling_nan)` to `x`
+    !> Assigns `ieee_value(x, ieee_signaling_nan)` to `x`;
+    !> for a complex `x`, does so for each of `x%re` and `x%im`
     interface set_ieee_signaling_nan
         module procedure :: set_ieee_signaling_nan_real32
         module procedure :: set_ieee_signaling_nan_real64
         module procedure :: set_ieee_signaling_nan_real128
+        module procedure :: set_ieee_signaling_nan_complex_real32
+        module procedure :: set_ieee_signaling_nan_complex_real64
+        module procedure :: set_ieee_signaling_nan_complex_real128
     end interface
 
 
@@ -488,6 +512,43 @@ module ieee_class_fortran
 
 
 
+    !> Assigns `ieee_value(x%re, ieee_negative_inf)` to `x%re`
+    !> and `ieee_value(x%im, ieee_negative_inf)` to `x%im`
+    elemental subroutine set_ieee_negative_inf_complex_real32(x)
+
+        complex(real32), intent(inout) :: x
+
+        call set_ieee_negative_inf(x%re)
+        call set_ieee_negative_inf(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_negative_inf)` to `x%re`
+    !> and `ieee_value(x%im, ieee_negative_inf)` to `x%im`
+    elemental subroutine set_ieee_negative_inf_complex_real64(x)
+
+        complex(real64), intent(inout) :: x
+
+        call set_ieee_negative_inf(x%re)
+        call set_ieee_negative_inf(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_negative_inf)` to `x%re`
+    !> and `ieee_value(x%im, ieee_negative_inf)` to `x%im`
+    elemental subroutine set_ieee_negative_inf_complex_real128(x)
+
+        complex(real128), intent(inout) :: x
+
+        call set_ieee_negative_inf(x%re)
+        call set_ieee_negative_inf(x%im)
+
+    end subroutine
+
+
+
 
     !> Assigns `ieee_value(x, ieee_negative_zero)` to `x`
     elemental subroutine set_ieee_negative_zero_real32(x)
@@ -515,6 +576,43 @@ module ieee_class_fortran
         real(real128), intent(inout) :: x
 
         x = ieee_value( x = x, class = ieee_negative_zero )
+
+    end subroutine
+
+
+
+    !> Assigns `ieee_value(x%re, ieee_negative_zero)` to `x%re`
+    !> and `ieee_value(x%im, ieee_negative_zero)` to `x%im`
+    elemental subroutine set_ieee_negative_zero_complex_real32(x)
+
+        complex(real32), intent(inout) :: x
+
+        call set_ieee_negative_zero(x%re)
+        call set_ieee_negative_zero(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_negative_zero)` to `x%re`
+    !> and `ieee_value(x%im, ieee_negative_zero)` to `x%im`
+    elemental subroutine set_ieee_negative_zero_complex_real64(x)
+
+        complex(real64), intent(inout) :: x
+
+        call set_ieee_negative_zero(x%re)
+        call set_ieee_negative_zero(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_negative_zero)` to `x%re`
+    !> and `ieee_value(x%im, ieee_negative_zero)` to `x%im`
+    elemental subroutine set_ieee_negative_zero_complex_real128(x)
+
+        complex(real128), intent(inout) :: x
+
+        call set_ieee_negative_zero(x%re)
+        call set_ieee_negative_zero(x%im)
 
     end subroutine
 
@@ -552,6 +650,43 @@ module ieee_class_fortran
 
 
 
+    !> Assigns `ieee_value(x%re, ieee_positive_zero)` to `x%re`
+    !> and `ieee_value(x%im, ieee_positive_zero)` to `x%im`
+    elemental subroutine set_ieee_positive_zero_complex_real32(x)
+
+        complex(real32), intent(inout) :: x
+
+        call set_ieee_positive_zero(x%re)
+        call set_ieee_positive_zero(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_positive_zero)` to `x%re`
+    !> and `ieee_value(x%im, ieee_positive_zero)` to `x%im`
+    elemental subroutine set_ieee_positive_zero_complex_real64(x)
+
+        complex(real64), intent(inout) :: x
+
+        call set_ieee_positive_zero(x%re)
+        call set_ieee_positive_zero(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_positive_zero)` to `x%re`
+    !> and `ieee_value(x%im, ieee_positive_zero)` to `x%im`
+    elemental subroutine set_ieee_positive_zero_complex_real128(x)
+
+        complex(real128), intent(inout) :: x
+
+        call set_ieee_positive_zero(x%re)
+        call set_ieee_positive_zero(x%im)
+
+    end subroutine
+
+
+
 
     !> Assigns `ieee_value(x, ieee_positive_inf)` to `x`
     elemental subroutine set_ieee_positive_inf_real32(x)
@@ -579,6 +714,43 @@ module ieee_class_fortran
         real(real128), intent(inout) :: x
 
         x = ieee_value( x = x, class = ieee_positive_inf )
+
+    end subroutine
+
+
+
+    !> Assigns `ieee_value(x%re, ieee_positive_inf)` to `x%re`
+    !> and `ieee_value(x%im, ieee_positive_inf)` to `x%im`
+    elemental subroutine set_ieee_positive_inf_complex_real32(x)
+
+        complex(real32), intent(inout) :: x
+
+        call set_ieee_positive_inf(x%re)
+        call set_ieee_positive_inf(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_positive_inf)` to `x%re`
+    !> and `ieee_value(x%im, ieee_positive_inf)` to `x%im`
+    elemental subroutine set_ieee_positive_inf_complex_real64(x)
+
+        complex(real64), intent(inout) :: x
+
+        call set_ieee_positive_inf(x%re)
+        call set_ieee_positive_inf(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_positive_inf)` to `x%re`
+    !> and `ieee_value(x%im, ieee_positive_inf)` to `x%im`
+    elemental subroutine set_ieee_positive_inf_complex_real128(x)
+
+        complex(real128), intent(inout) :: x
+
+        call set_ieee_positive_inf(x%re)
+        call set_ieee_positive_inf(x%im)
 
     end subroutine
 
@@ -616,6 +788,43 @@ module ieee_class_fortran
 
 
 
+    !> Assigns `ieee_value(x%re, ieee_quiet_nan)` to `x%re`
+    !> and `ieee_value(x%im, ieee_quiet_nan)` to `x%im`
+    elemental subroutine set_ieee_quiet_nan_complex_real32(x)
+
+        complex(real32), intent(inout) :: x
+
+        call set_ieee_quiet_nan(x%re)
+        call set_ieee_quiet_nan(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_quiet_nan)` to `x%re`
+    !> and `ieee_value(x%im, ieee_quiet_nan)` to `x%im`
+    elemental subroutine set_ieee_quiet_nan_complex_real64(x)
+
+        complex(real64), intent(inout) :: x
+
+        call set_ieee_quiet_nan(x%re)
+        call set_ieee_quiet_nan(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_quiet_nan)` to `x%re`
+    !> and `ieee_value(x%im, ieee_quiet_nan)` to `x%im`
+    elemental subroutine set_ieee_quiet_nan_complex_real128(x)
+
+        complex(real128), intent(inout) :: x
+
+        call set_ieee_quiet_nan(x%re)
+        call set_ieee_quiet_nan(x%im)
+
+    end subroutine
+
+
+
 
     !> Assigns `ieee_value(x, ieee_signaling_nan)` to `x`
     elemental subroutine set_ieee_signaling_nan_real32(x)
@@ -643,6 +852,43 @@ module ieee_class_fortran
         real(real128), intent(inout) :: x
 
         x = ieee_value( x = x, class = ieee_signaling_nan )
+
+    end subroutine
+
+
+
+    !> Assigns `ieee_value(x%re, ieee_signaling_nan)` to `x%re`
+    !> and `ieee_value(x%im, ieee_signaling_nan)` to `x%im`
+    elemental subroutine set_ieee_signaling_nan_complex_real32(x)
+
+        complex(real32), intent(inout) :: x
+
+        call set_ieee_signaling_nan(x%re)
+        call set_ieee_signaling_nan(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_signaling_nan)` to `x%re`
+    !> and `ieee_value(x%im, ieee_signaling_nan)` to `x%im`
+    elemental subroutine set_ieee_signaling_nan_complex_real64(x)
+
+        complex(real64), intent(inout) :: x
+
+        call set_ieee_signaling_nan(x%re)
+        call set_ieee_signaling_nan(x%im)
+
+    end subroutine
+
+
+    !> Assigns `ieee_value(x%re, ieee_signaling_nan)` to `x%re`
+    !> and `ieee_value(x%im, ieee_signaling_nan)` to `x%im`
+    elemental subroutine set_ieee_signaling_nan_complex_real128(x)
+
+        complex(real128), intent(inout) :: x
+
+        call set_ieee_signaling_nan(x%re)
+        call set_ieee_signaling_nan(x%im)
 
     end subroutine
 

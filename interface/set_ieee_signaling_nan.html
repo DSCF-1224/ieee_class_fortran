@@ -86,7 +86,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 6.9% of total for procedures.</p>Including implementation: 17 statements, 23.6% of total for procedures.">5 statements</a>
+                 title="<p> 8.9% of total for procedures.</p>Including implementation: 35 statements, 38.9% of total for procedures.">8 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -148,6 +148,9 @@
             <a class="list-group-item" href="../interface/set_ieee_signaling_nan.html#moduleprocedure-set_ieee_signaling_nan_real32">set_ieee_signaling_nan_real32</a>
             <a class="list-group-item" href="../interface/set_ieee_signaling_nan.html#moduleprocedure-set_ieee_signaling_nan_real64">set_ieee_signaling_nan_real64</a>
             <a class="list-group-item" href="../interface/set_ieee_signaling_nan.html#moduleprocedure-set_ieee_signaling_nan_real128">set_ieee_signaling_nan_real128</a>
+            <a class="list-group-item" href="../interface/set_ieee_signaling_nan.html#moduleprocedure-set_ieee_signaling_nan_complex_real32">set_ieee_signaling_nan_complex_real32</a>
+            <a class="list-group-item" href="../interface/set_ieee_signaling_nan.html#moduleprocedure-set_ieee_signaling_nan_complex_real64">set_ieee_signaling_nan_complex_real64</a>
+            <a class="list-group-item" href="../interface/set_ieee_signaling_nan.html#moduleprocedure-set_ieee_signaling_nan_complex_real128">set_ieee_signaling_nan_complex_real128</a>
         </div>
       </div>
     </div>
@@ -161,7 +164,8 @@
 
     <div class="col-md-9" id='text'>
       <h2>public interface set_ieee_signaling_nan</h2>
-      <p>Assigns <code>ieee_value(x, ieee_signaling_nan)</code> to <code>x</code></p>
+      <p>Assigns <code>ieee_value(x, ieee_signaling_nan)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
 <br>
 
 
@@ -185,7 +189,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~44"></span>
+              <span class="anchor" id="variable-x~59"></span>
               real(kind=real32),
             </td>
 <td>intent(inout)</td>
@@ -224,7 +228,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~45"></span>
+              <span class="anchor" id="variable-x~60"></span>
               real(kind=real64),
             </td>
 <td>intent(inout)</td>
@@ -263,8 +267,128 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~46"></span>
+              <span class="anchor" id="variable-x~61"></span>
               real(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-set_ieee_signaling_nan_complex_real32"></span> <h3>private elemental subroutine set_ieee_signaling_nan_complex_real32(x)  
+</h3></div>
+    <div class="card-body">
+        <p>Assigns <code>ieee_value(x%re, ieee_signaling_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_signaling_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~62"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-set_ieee_signaling_nan_complex_real64"></span> <h3>private elemental subroutine set_ieee_signaling_nan_complex_real64(x)  
+</h3></div>
+    <div class="card-body">
+        <p>Assigns <code>ieee_value(x%re, ieee_signaling_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_signaling_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~63"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-set_ieee_signaling_nan_complex_real128"></span> <h3>private elemental subroutine set_ieee_signaling_nan_complex_real128(x)  
+</h3></div>
+    <div class="card-body">
+        <p>Assigns <code>ieee_value(x%re, ieee_signaling_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_signaling_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~64"></span>
+              complex(kind=real128),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>

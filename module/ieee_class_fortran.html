@@ -86,7 +86,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="100.0% of total for modules and submodules.">287 statements</a>
+                 title="100.0% of total for modules and submodules.">395 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -1507,7 +1507,8 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
       </h3>
     </div>
       <div class="card-body">
-        <p>Assigns <code>ieee_value(x, ieee_negative_inf)</code> to <code>x</code></p>
+        <p>Assigns <code>ieee_value(x, ieee_negative_inf)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
       </div>
     <ul class="list-group">
           <li class="list-group-item">
@@ -1624,6 +1625,123 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
 
 
           </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_negative_inf_complex_real32(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_negative_inf)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_negative_inf)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~32"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_negative_inf_complex_real64(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_negative_inf)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_negative_inf)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~33"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_negative_inf_complex_real128(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_negative_inf)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_negative_inf)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~34"></span>
+              complex(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
     </ul>
   </div>
 
@@ -1634,7 +1752,8 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
       </h3>
     </div>
       <div class="card-body">
-        <p>Assigns <code>ieee_value(x, ieee_negative_zero)</code> to <code>x</code></p>
+        <p>Assigns <code>ieee_value(x, ieee_negative_zero)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
       </div>
     <ul class="list-group">
           <li class="list-group-item">
@@ -1657,7 +1776,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~32"></span>
+              <span class="anchor" id="variable-x~35"></span>
               real(kind=real32),
             </td>
 <td>intent(inout)</td>
@@ -1695,7 +1814,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~33"></span>
+              <span class="anchor" id="variable-x~36"></span>
               real(kind=real64),
             </td>
 <td>intent(inout)</td>
@@ -1733,8 +1852,125 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~34"></span>
+              <span class="anchor" id="variable-x~37"></span>
               real(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_negative_zero_complex_real32(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_negative_zero)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_negative_zero)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~38"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_negative_zero_complex_real64(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_negative_zero)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_negative_zero)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~39"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_negative_zero_complex_real128(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_negative_zero)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_negative_zero)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~40"></span>
+              complex(kind=real128),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -1761,7 +1997,8 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
       </h3>
     </div>
       <div class="card-body">
-        <p>Assigns <code>ieee_value(x, ieee_positive_zero)</code> to <code>x</code></p>
+        <p>Assigns <code>ieee_value(x, ieee_positive_zero)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
       </div>
     <ul class="list-group">
           <li class="list-group-item">
@@ -1784,7 +2021,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~35"></span>
+              <span class="anchor" id="variable-x~41"></span>
               real(kind=real32),
             </td>
 <td>intent(inout)</td>
@@ -1822,7 +2059,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~36"></span>
+              <span class="anchor" id="variable-x~42"></span>
               real(kind=real64),
             </td>
 <td>intent(inout)</td>
@@ -1860,8 +2097,125 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~37"></span>
+              <span class="anchor" id="variable-x~43"></span>
               real(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_positive_zero_complex_real32(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_positive_zero)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_positive_zero)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~44"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_positive_zero_complex_real64(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_positive_zero)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_positive_zero)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~45"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_positive_zero_complex_real128(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_positive_zero)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_positive_zero)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~46"></span>
+              complex(kind=real128),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -1888,7 +2242,8 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
       </h3>
     </div>
       <div class="card-body">
-        <p>Assigns <code>ieee_value(x, ieee_positive_inf)</code> to <code>x</code></p>
+        <p>Assigns <code>ieee_value(x, ieee_positive_inf)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
       </div>
     <ul class="list-group">
           <li class="list-group-item">
@@ -1911,7 +2266,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~38"></span>
+              <span class="anchor" id="variable-x~47"></span>
               real(kind=real32),
             </td>
 <td>intent(inout)</td>
@@ -1949,7 +2304,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~39"></span>
+              <span class="anchor" id="variable-x~48"></span>
               real(kind=real64),
             </td>
 <td>intent(inout)</td>
@@ -1987,8 +2342,125 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~40"></span>
+              <span class="anchor" id="variable-x~49"></span>
               real(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_positive_inf_complex_real32(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_positive_inf)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_positive_inf)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~50"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_positive_inf_complex_real64(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_positive_inf)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_positive_inf)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~51"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_positive_inf_complex_real128(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_positive_inf)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_positive_inf)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~52"></span>
+              complex(kind=real128),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -2015,7 +2487,8 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
       </h3>
     </div>
       <div class="card-body">
-        <p>Assigns <code>ieee_value(x, ieee_quiet_nan)</code> to <code>x</code></p>
+        <p>Assigns <code>ieee_value(x, ieee_quiet_nan)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
       </div>
     <ul class="list-group">
           <li class="list-group-item">
@@ -2038,7 +2511,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~41"></span>
+              <span class="anchor" id="variable-x~53"></span>
               real(kind=real32),
             </td>
 <td>intent(inout)</td>
@@ -2076,7 +2549,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~42"></span>
+              <span class="anchor" id="variable-x~54"></span>
               real(kind=real64),
             </td>
 <td>intent(inout)</td>
@@ -2114,8 +2587,125 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~43"></span>
+              <span class="anchor" id="variable-x~55"></span>
               real(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_quiet_nan_complex_real32(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_quiet_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_quiet_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~56"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_quiet_nan_complex_real64(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_quiet_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_quiet_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~57"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_quiet_nan_complex_real128(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_quiet_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_quiet_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~58"></span>
+              complex(kind=real128),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
@@ -2142,7 +2732,8 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
       </h3>
     </div>
       <div class="card-body">
-        <p>Assigns <code>ieee_value(x, ieee_signaling_nan)</code> to <code>x</code></p>
+        <p>Assigns <code>ieee_value(x, ieee_signaling_nan)</code> to <code>x</code>;
+for a complex <code>x</code>, does so for each of <code>x%re</code> and <code>x%im</code></p>
       </div>
     <ul class="list-group">
           <li class="list-group-item">
@@ -2165,7 +2756,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~44"></span>
+              <span class="anchor" id="variable-x~59"></span>
               real(kind=real32),
             </td>
 <td>intent(inout)</td>
@@ -2203,7 +2794,7 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~45"></span>
+              <span class="anchor" id="variable-x~60"></span>
               real(kind=real64),
             </td>
 <td>intent(inout)</td>
@@ -2241,8 +2832,125 @@ for a real <code>x</code>, <code>ieee_class(x)</code> is checked</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~46"></span>
+              <span class="anchor" id="variable-x~61"></span>
               real(kind=real128),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_signaling_nan_complex_real32(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_signaling_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_signaling_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~62"></span>
+              complex(kind=real32),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_signaling_nan_complex_real64(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_signaling_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_signaling_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~63"></span>
+              complex(kind=real64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private elemental subroutine set_ieee_signaling_nan_complex_real128(x)  
+
+    </h3>
+  <p>Assigns <code>ieee_value(x%re, ieee_signaling_nan)</code> to <code>x%re</code>
+and <code>ieee_value(x%im, ieee_signaling_nan)</code> to <code>x%im</code></p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~64"></span>
+              complex(kind=real128),
             </td>
 <td>intent(inout)</td>
               <td></td>            <td>
