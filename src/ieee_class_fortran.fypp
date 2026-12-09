@@ -20,8 +20,15 @@
     #:del CLASS_DESCRIPTION
 #:enddef
 
-#:def DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE)
-    #:set DESCRIPTION = '    !> Assigns `ieee_value(x, ' + IEEE_CLASS_TYPE + ')` to `x`'
+#! TARGET: 'interface' for the generic interface, 'real' or 'complex' for a specific procedure
+#:def DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE, TARGET)
+    #:if TARGET == 'interface'
+        #:set DESCRIPTION = '    !> Assigns `ieee_value(x, ' + IEEE_CLASS_TYPE + ')` to `x`;\n    !> for a complex `x`, does so for each of `x%re` and `x%im`'
+    #:elif TARGET == 'complex'
+        #:set DESCRIPTION = '    !> Assigns `ieee_value(x%re, ' + IEEE_CLASS_TYPE + ')` to `x%re`\n    !> and `ieee_value(x%im, ' + IEEE_CLASS_TYPE + ')` to `x%im`'
+    #:else
+        #:set DESCRIPTION = '    !> Assigns `ieee_value(x, ' + IEEE_CLASS_TYPE + ')` to `x`'
+    #:endif
     $:DESCRIPTION
     #:del DESCRIPTION
 #:enddef
@@ -79,11 +86,14 @@ module ieee_class_fortran
     #:endfor
     #:for IEEE_CLASS_TYPE in SET_IEEE_CLASS_TYPE
 
-    $:DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE)
+    $:DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE, 'interface')
     #:set INTERFACE_NAME = "set_" + IEEE_CLASS_TYPE
     interface ${INTERFACE_NAME}$
     #:for KIND in REAL_KINDS
         module procedure :: ${INTERFACE_NAME}$_${KIND}$
+    #:endfor
+    #:for KIND in REAL_KINDS
+        module procedure :: ${INTERFACE_NAME}$_complex_${KIND}$
     #:endfor
     end interface
     #:del INTERFACE_NAME
@@ -125,12 +135,26 @@ module ieee_class_fortran
 
     #:for KIND in REAL_KINDS
 
-    $:DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE)
+    $:DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE, 'real')
     elemental subroutine set_${IEEE_CLASS_TYPE}$_${KIND}$(x)
 
         real(${KIND}$), intent(inout) :: x
 
         x = ieee_value( x = x, class = ${IEEE_CLASS_TYPE}$ )
+
+    end subroutine
+
+    #:endfor
+
+    #:for KIND in REAL_KINDS
+
+    $:DESCRIPTION_SET_IEEE_CLASS_TYPE(IEEE_CLASS_TYPE, 'complex')
+    elemental subroutine set_${IEEE_CLASS_TYPE}$_complex_${KIND}$(x)
+
+        complex(${KIND}$), intent(inout) :: x
+
+        call set_${IEEE_CLASS_TYPE}$(x%re)
+        call set_${IEEE_CLASS_TYPE}$(x%im)
 
     end subroutine
 
