@@ -9,7 +9,8 @@
     [ &
         'ieee_support_datatype' , &
         'ieee_support_inf'      , &
-        'ieee_support_nan'        &
+        'ieee_support_nan'      , &
+        'ieee_support_subnormal'  &
     ]
 
 #:endmute
@@ -37,6 +38,8 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
             error stop ' IEEE infinite value is NOT supported for `real(${KIND}$)`.'
             #:elif ITEM_IEEE_SUPPORT == 'ieee_support_nan'
             error stop ' IEEE NaN value is NOT supported for `real(${KIND}$)`.'
+            #:elif ITEM_IEEE_SUPPORT == 'ieee_support_subnormal'
+            error stop ' IEEE subnormal value is NOT supported for `real(${KIND}$)`.'
             #:else
                 #:stop '‘{}’ has no IMPLICIT type.'.format(ITEM_IEEE_SUPPORT)
             #:endif
