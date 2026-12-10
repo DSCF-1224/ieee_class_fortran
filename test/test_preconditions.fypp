@@ -5,7 +5,12 @@
 #:set PROCEDURE_NAME = _THIS_FILE_.replace('.fypp', '')
 #:set SUBMODULE_NAME = 'imp_' + PROCEDURE_NAME
 
-#:set LIST_IEEE_SUPPORT = ['ieee_support_inf', 'ieee_support_nan']
+#:set LIST_IEEE_SUPPORT = &
+    [ &
+        'ieee_support_datatype' , &
+        'ieee_support_inf'      , &
+        'ieee_support_nan'        &
+    ]
 
 #:endmute
 submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
@@ -26,7 +31,9 @@ submodule (${MODULE_NAME}$) ${SUBMODULE_NAME}$
         #:for ITEM_IEEE_SUPPORT in LIST_IEEE_SUPPORT
         #:for KIND in REAL_KINDS
         if ( .not. ${ITEM_IEEE_SUPPORT}$( 0.0_${KIND}$ ) ) then
-            #:if ITEM_IEEE_SUPPORT == 'ieee_support_inf'
+            #:if ITEM_IEEE_SUPPORT == 'ieee_support_datatype'
+            error stop ' IEEE arithmetic is NOT supported for `real(${KIND}$)`.'
+            #:elif ITEM_IEEE_SUPPORT == 'ieee_support_inf'
             error stop ' IEEE infinite value is NOT supported for `real(${KIND}$)`.'
             #:elif ITEM_IEEE_SUPPORT == 'ieee_support_nan'
             error stop ' IEEE NaN value is NOT supported for `real(${KIND}$)`.'
